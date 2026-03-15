@@ -1,0 +1,233 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Generated Resume</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <style>
+        body {
+            background-color: #f3f4f6;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .resume-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* RESUME PAPER */
+        .resume-sheet {
+            background: #ffffff;
+            color: #000000;
+            padding: 40px 50px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: left;
+            box-sizing: border-box;
+        }
+
+        /* HEADER */
+        .resume-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .resume-header h1 {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .resume-header .subtitle {
+            font-size: 16px;
+            margin: 4px 0 8px 0;
+        }
+
+        .resume-header .contact-info {
+            font-size: 14px;
+            margin: 3px 0;
+        }
+
+        /* SECTIONS */
+        .resume-section {
+            margin-bottom: 18px;
+        }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-bottom: 1px solid #000;
+            margin-bottom: 8px;
+            padding-bottom: 3px;
+            margin-top: 20px;
+        }
+
+        p {
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 0 0 8px 0;
+        }
+
+        .bold-text {
+            font-weight: bold;
+        }
+
+        ul {
+            margin-top: 5px;
+            margin-bottom: 8px;
+            padding-left: 20px;
+        }
+
+        li {
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 4px;
+        }
+
+        /* DOWNLOAD BUTTON */
+        .download-btn-container {
+            text-align: center;
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .download-btn {
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            border: none;
+            background: #000;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .download-btn:hover {
+            background: #333;
+        }
+
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+            }
+
+            .resume-sheet {
+                box-shadow: none;
+                padding: 0;
+                max-width: 100%;
+            }
+
+            .download-btn-container {
+                display: none;
+            }
+        }
+        
+        .skills-list p {
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="resume-wrapper">
+        <div id="mn" class="resume-sheet">
+            <!-- HEADER -->
+            <div class="resume-header">
+                <h1>{{ name|default:"YOUR NAME"|upper }}</h1>
+                <div class="subtitle">{{ title|default:"Professional Title" }}</div>
+                <div class="contact-info">
+                    {% if phone %}{{ phone }}{% endif %}{% if phone and email %} | {% endif %}{% if email %}{{ email }}{% endif %}{% if email and location %} | {% endif %}{% if location %}{{ location }}{% endif %}
+                </div>
+                <div class="contact-info">
+                    {% if linkedin %}LinkedIn : {{ linkedin }}{% endif %}{% if linkedin and github %} | {% endif %}{% if github %}GitHub : {{ github }}{% endif %}
+                </div>
+            </div>
+
+            <!-- SUMMARY -->
+            {% if about %}
+            <div class="resume-section">
+                <div class="section-title">SUMMARY</div>
+                <p>{{ about }}</p>
+            </div>
+            {% endif %}
+
+            <!-- EDUCATION -->
+            {% if degree1 or college1 %}
+            <div class="resume-section">
+                <div class="section-title">EDUCATION</div>
+                <p><span class="bold-text">{{ degree1|default:"Degree" }}</span>{% if year1 %} <span style="float:right;">{{ year1 }}</span>{% endif %}<br>
+                {{ college1|default:"Institution" }}</p>
+            </div>
+            {% endif %}
+
+            <!-- EXPERIENCE -->
+            {% if company1 or post1 %}
+            <div class="resume-section">
+                <div class="section-title">EXPERIENCE</div>
+                <p><span class="bold-text">{{ post1|default:"Role" }}</span>{% if duration1 %} <span style="float:right;">{{ duration1 }}</span>{% endif %}<br>
+                {{ company1|default:"Company" }}</p>
+                {% if lin11 %}<p>{{ lin11|linebreaksbr }}</p>{% endif %}
+            </div>
+            {% endif %}
+
+            <!-- PROJECTS -->
+            {% if project1 %}
+            <div class="resume-section">
+                <div class="section-title">PROJECTS</div>
+                <p><span class="bold-text">{{ project1 }}</span>{% if durat1 %} <span style="float:right;">{{ durat1 }}</span>{% endif %}</p>
+                {% if desc1 %}
+                <ul>
+                    {% for line in desc1.splitlines %}
+                        {% if line.strip %}
+                        <li>{{ line|cut:"- "|cut:"• " }}</li>
+                        {% endif %}
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            <!-- ACHIEVEMENTS -->
+            {% if ach1 %}
+            <div class="resume-section">
+                <div class="section-title">ACHIEVEMENTS</div>
+                <p>{{ ach1|linebreaksbr }}</p>
+            </div>
+            {% endif %}
+
+            <!-- SKILLS -->
+            {% if skills %}
+            <div class="resume-section skills-list">
+                <div class="section-title">SKILLS</div>
+                <p>{{ skills }}</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="download-btn-container">
+            <button onclick="generatePDF('mn')" class="download-btn">Download PDF</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
+    <script>
+        function generatePDF(containerId) {
+            const element = document.getElementById(containerId);
+            const name = document.querySelector('.resume-header h1')?.textContent?.trim() || 'Resume';
+            html2pdf().from(element).set({
+                margin: 10,
+                filename: name.replace(/\s+/g, '_') + '_Resume.pdf',
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            }).save();
+        }
+    </script>
+</body>
+</html>
