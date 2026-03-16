@@ -116,7 +116,12 @@
             color: rgba(255, 255, 255, 0.8);
         }
 
-        /* Templates Grid */
+        /* Templates Carousel */
+        .templates-section {
+            position: relative;
+            padding: 0 60px;
+        }
+
         .templates-section h2 {
             color: #fff;
             font-size: 32px;
@@ -125,11 +130,88 @@
             text-align: center;
         }
 
-        .templates-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            padding: 20px 0;
+        }
+
+        .templates-carousel {
+            display: flex;
             gap: 30px;
-            margin-bottom: 50px;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: transform;
+        }
+
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-arrow:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .carousel-arrow:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        .carousel-arrow.prev {
+            left: 0;
+        }
+
+        .carousel-arrow.next {
+            right: 0;
+        }
+
+        .carousel-arrow svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+            animation: pulse-arrow 2s infinite;
+        }
+
+        @keyframes pulse-arrow {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(-3px); }
+        }
+
+        .carousel-arrow.next svg {
+            animation: pulse-arrow-next 2s infinite;
+        }
+
+        @keyframes pulse-arrow-next {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(3px); }
+        }
+
+        .template-card {
+            flex: 0 0 300px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
         }
 
         .template-card {
@@ -371,7 +453,126 @@
             color: #fff;
         }
 
+        /* Footer */
+        .footer {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 60px 60px 30px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+        }
+
+        .footer-brand h3 {
+            color: #fff;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 16px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer-social a:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transform: translateY(-3px);
+        }
+
+        .footer-links h4 {
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 50px auto 0;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom p {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 13px;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .footer-bottom-links a {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.3s;
+        }
+
+        .footer-bottom-links a:hover {
+            color: #fff;
+        }
+
         /* Responsive */
+        @media (max-width: 1024px) {
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+            }
+        }
+
         @media (max-width: 768px) {
             .navbar {
                 padding: 20px 30px;
@@ -381,6 +582,21 @@
             }
             .welcome-section h1 {
                 font-size: 32px;
+            }
+            .templates-section {
+                padding: 0 40px;
+            }
+            .footer {
+                padding: 40px 30px 20px;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
             }
         }
     </style>
@@ -401,95 +617,105 @@
         <div class="main-content">
             <!-- Welcome Section -->
             <div class="welcome-section">
-                <h1>Choose Your Perfect Template</h1>
+                <h1>UNLOCK YOUR CAREER'S POTENTIAL.<br>DESIGN YOUR FUTURE!</h1>
                 <p>Select from 5 professionally designed templates to create a resume that stands out</p>
             </div>
 
             <!-- Templates Section -->
             <div class="templates-section">
                 <h2>5 Modern Resume Templates</h2>
-                <div class="templates-grid">
-                    <!-- Template 1 -->
-                    <div class="template-card">
-                        <div class="template-preview template-1">
-                            <div class="mini-header">
-                                <div class="mini-name">JOHN DOE</div>
-                                <div class="mini-title">Software Engineer</div>
-                            </div>
-                            <div class="mini-section"></div>
-                            <div class="mini-section"></div>
-                        </div>
-                        <h3>Classic Professional</h3>
-                        <p>Clean and timeless design perfect for traditional industries like finance, law, and healthcare</p>
-                        <a href="{% url 'builder' %}?template=classic" class="btn-select">Use This Template</a>
-                    </div>
+                <div class="carousel-container">
+                    <button class="carousel-arrow prev" onclick="moveCarousel(-1)">
+                        <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+                    </button>
 
-                    <!-- Template 2 -->
-                    <div class="template-card">
-                        <div class="template-preview template-2">
-                            <div class="mini-sidebar"></div>
-                            <div class="mini-content">
-                                <div class="mini-name">JANE SMITH</div>
-                                <div class="mini-bar"></div>
-                                <div class="mini-bar"></div>
-                                <div class="mini-bar"></div>
+                    <div class="templates-carousel" id="templatesCarousel">
+                        <!-- Template 1 -->
+                        <div class="template-card">
+                            <div class="template-preview template-1">
+                                <div class="mini-header">
+                                    <div class="mini-name">JOHN DOE</div>
+                                    <div class="mini-title">Software Engineer</div>
+                                </div>
+                                <div class="mini-section"></div>
+                                <div class="mini-section"></div>
                             </div>
+                            <h3>Classic Professional</h3>
+                            <p>Clean and timeless design perfect for traditional industries like finance, law, and healthcare</p>
+                            <a href="{% url 'builder' %}?template=classic" class="btn-select">Use This Template</a>
                         </div>
-                        <h3>Modern Split</h3>
-                        <p>Two-column layout with a contemporary feel, ideal for tech and creative roles</p>
-                        <a href="{% url 'builder' %}?template=modern" class="btn-select">Use This Template</a>
-                    </div>
 
-                    <!-- Template 3 -->
-                    <div class="template-card">
-                        <div class="template-preview template-3">
-                            <div class="mini-header-alt">
-                                <div class="mini-name">ALEX CHEN</div>
-                            </div>
-                            <div class="mini-body">
-                                <div class="mini-line"></div>
-                                <div class="mini-line"></div>
-                                <div class="mini-line"></div>
-                                <div class="mini-line"></div>
-                            </div>
-                        </div>
-                        <h3>Minimalist</h3>
-                        <p>Simple and elegant design that lets your experience speak for itself</p>
-                        <a href="{% url 'builder' %}?template=minimalist" class="btn-select">Use This Template</a>
-                    </div>
-
-                    <!-- Template 4 -->
-                    <div class="template-card">
-                        <div class="template-preview template-4">
-                            <div class="mini-accent"></div>
-                            <div class="mini-main">
-                                <div class="mini-name">SARAH LEE</div>
-                                <div class="mini-dots">
-                                    <span></span><span></span><span></span>
+                        <!-- Template 2 -->
+                        <div class="template-card">
+                            <div class="template-preview template-2">
+                                <div class="mini-sidebar"></div>
+                                <div class="mini-content">
+                                    <div class="mini-name">JANE SMITH</div>
+                                    <div class="mini-bar"></div>
+                                    <div class="mini-bar"></div>
+                                    <div class="mini-bar"></div>
                                 </div>
                             </div>
+                            <h3>Modern Split</h3>
+                            <p>Two-column layout with a contemporary feel, ideal for tech and creative roles</p>
+                            <a href="{% url 'builder' %}?template=modern" class="btn-select">Use This Template</a>
                         </div>
-                        <h3>Creative Accent</h3>
-                        <p>Bold colors and unique layout for designers, marketers, and creatives</p>
-                        <a href="{% url 'builder' %}?template=creative" class="btn-select">Use This Template</a>
+
+                        <!-- Template 3 -->
+                        <div class="template-card">
+                            <div class="template-preview template-3">
+                                <div class="mini-header-alt">
+                                    <div class="mini-name">ALEX CHEN</div>
+                                </div>
+                                <div class="mini-body">
+                                    <div class="mini-line"></div>
+                                    <div class="mini-line"></div>
+                                    <div class="mini-line"></div>
+                                    <div class="mini-line"></div>
+                                </div>
+                            </div>
+                            <h3>Minimalist</h3>
+                            <p>Simple and elegant design that lets your experience speak for itself</p>
+                            <a href="{% url 'builder' %}?template=minimalist" class="btn-select">Use This Template</a>
+                        </div>
+
+                        <!-- Template 4 -->
+                        <div class="template-card">
+                            <div class="template-preview template-4">
+                                <div class="mini-accent"></div>
+                                <div class="mini-main">
+                                    <div class="mini-name">SARAH LEE</div>
+                                    <div class="mini-dots">
+                                        <span></span><span></span><span></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <h3>Creative Accent</h3>
+                            <p>Bold colors and unique layout for designers, marketers, and creatives</p>
+                            <a href="{% url 'builder' %}?template=creative" class="btn-select">Use This Template</a>
+                        </div>
+
+                        <!-- Template 5 -->
+                        <div class="template-card">
+                            <div class="template-preview template-5">
+                                <div class="mini-top">
+                                    <div class="mini-avatar"></div>
+                                    <div class="mini-name">MIKE ROSS</div>
+                                </div>
+                                <div class="mini-grid">
+                                    <div></div><div></div>
+                                    <div></div><div></div>
+                                </div>
+                            </div>
+                            <h3>Executive</h3>
+                            <p>Premium design with sophisticated styling for senior-level positions</p>
+                            <a href="{% url 'builder' %}?template=executive" class="btn-select">Use This Template</a>
+                        </div>
                     </div>
 
-                    <!-- Template 5 -->
-                    <div class="template-card">
-                        <div class="template-preview template-5">
-                            <div class="mini-top">
-                                <div class="mini-avatar"></div>
-                                <div class="mini-name">MIKE ROSS</div>
-                            </div>
-                            <div class="mini-grid">
-                                <div></div><div></div>
-                                <div></div><div></div>
-                            </div>
-                        </div>
-                        <h3>Executive</h3>
-                        <p>Premium design with sophisticated styling for senior-level positions</p>
-                        <a href="{% url 'builder' %}?template=executive" class="btn-select">Use This Template</a>
-                    </div>
+                    <button class="carousel-arrow next" onclick="moveCarousel(1)">
+                        <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                    </button>
                 </div>
             </div>
 
@@ -500,6 +726,94 @@
                 <a href="{% url 'builder' %}" class="btn-cta">Get Started Now</a>
             </div>
         </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Resume Builder</h3>
+                    <p>Create stunning, professional resumes in minutes with our easy-to-use builder. Stand out from the crowd and land your dream job.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook">f</a>
+                        <a href="#" aria-label="Twitter">X</a>
+                        <a href="#" aria-label="LinkedIn">in</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="{% url 'builder' %}">Resume Builder</a></li>
+                        <li><a href="#">Templates</a></li>
+                        <li><a href="#">Examples</a></li>
+                        <li><a href="#">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Career Blog</a></li>
+                        <li><a href="#">Resume Tips</a></li>
+                        <li><a href="#">Cover Letters</a></li>
+                        <li><a href="#">Job Search</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>2025 Resume Builder. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </footer>
     </div>
+
+    <script>
+        let currentSlide = 0;
+        const carousel = document.getElementById('templatesCarousel');
+        const cards = carousel.querySelectorAll('.template-card');
+        const cardWidth = 330; // card width + gap
+
+        function moveCarousel(direction) {
+            const maxSlide = Math.max(0, cards.length - Math.floor(window.innerWidth / cardWidth));
+            currentSlide += direction;
+
+            if (currentSlide < 0) currentSlide = 0;
+            if (currentSlide > maxSlide) currentSlide = maxSlide;
+
+            carousel.style.transform = `translateX(-${currentSlide * cardWidth}px)`;
+        }
+
+        // Auto-slide every 5 seconds
+        setInterval(() => {
+            const maxSlide = Math.max(0, cards.length - Math.floor(window.innerWidth / cardWidth));
+            if (currentSlide < maxSlide) {
+                moveCarousel(1);
+            } else {
+                currentSlide = -1;
+                moveCarousel(1);
+            }
+        }, 5000);
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            const maxSlide = Math.max(0, cards.length - Math.floor(window.innerWidth / cardWidth));
+            if (currentSlide > maxSlide) {
+                currentSlide = maxSlide;
+                carousel.style.transform = `translateX(-${currentSlide * cardWidth}px)`;
+            }
+        });
+    </script>
 </body>
 </html>
