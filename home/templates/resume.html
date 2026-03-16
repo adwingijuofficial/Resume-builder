@@ -5,11 +5,16 @@
     <meta charset="UTF-8">
     <title>Generated Resume</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    
+
+    <!-- Google Fonts - Datatype -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Datatype:wght@100..900&display=swap" rel="stylesheet">
+
     <style>
         body {
             background-color: #f3f4f6;
-            font-family: Arial, sans-serif;
+            font-family: 'Datatype', Arial, sans-serif;
             margin: 0;
             padding: 20px;
         }
@@ -194,19 +199,15 @@
             </div>
             {% endif %}
 
-            <!-- ACHIEVEMENTS -->
-            {% if ach1 %}
-            <div class="resume-section">
-                <div class="section-title">ACHIEVEMENTS</div>
-                <p>{{ ach1|linebreaksbr }}</p>
-            </div>
-            {% endif %}
-
             <!-- SKILLS -->
-            {% if skills %}
+            {% if prog_langs or frameworks or databases or dev_tools or web_tech %}
             <div class="resume-section skills-list">
                 <div class="section-title">SKILLS</div>
-                <p>{{ skills }}</p>
+                {% if prog_langs %}<p><span class="bold-text">Programming Languages :</span> {{ prog_langs }}</p>{% endif %}
+                {% if frameworks %}<p><span class="bold-text">Frameworks & Libraries :</span> {{ frameworks }}</p>{% endif %}
+                {% if databases %}<p><span class="bold-text">Databases :</span> {{ databases }}</p>{% endif %}
+                {% if dev_tools %}<p><span class="bold-text">Development Tools:</span> {{ dev_tools }}</p>{% endif %}
+                {% if web_tech %}<p><span class="bold-text">Web Technologies:</span> {{ web_tech }}</p>{% endif %}
             </div>
             {% endif %}
         </div>
