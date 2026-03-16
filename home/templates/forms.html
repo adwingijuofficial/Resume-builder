@@ -1,0 +1,625 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Resume Builder</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Google Fonts - Datatype -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Datatype:wght@100..900&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static '\css\style.css' %}">
+    <style>
+        body, html {
+            font-family: 'Datatype', sans-serif;
+        }
+
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .top-nav .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .top-nav .nav-right {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .top-nav .nav-right a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .profile-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            text-decoration: none;
+        }
+
+        /* Template Selection Card Styles */
+        .template-card-custom {
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .template-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .template-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .template-subtitle {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+            margin: 5px 0 0 0;
+        }
+
+        .templates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .template-box {
+            position: relative;
+            cursor: pointer;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .template-box:hover {
+            transform: translateY(-5px);
+            border-color: rgba(102, 126, 234, 0.5);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .template-box input {
+            display: none;
+        }
+
+        .template-box input:checked + .template-preview {
+            border-color: #667eea;
+        }
+
+        .template-box input:checked ~ .selected-indicator {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .template-box input:checked ~ .template-info {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .template-preview {
+            height: 140px;
+            background: #fff;
+            border: 3px solid transparent;
+            border-radius: 14px 14px 0 0;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        /* Classic Preview */
+        .preview-header-classic {
+            background: #2c3e50;
+            color: #fff;
+            padding: 15px;
+            text-align: center;
+        }
+        .ph-name { font-size: 12px; font-weight: bold; letter-spacing: 1px; }
+        .ph-title { font-size: 8px; opacity: 0.8; margin-top: 2px; }
+        .ph-line { height: 6px; background: #ecf0f1; margin: 10px 15px; border-radius: 2px; }
+        .ph-line.short { width: 60%; }
+        .ph-section-title { font-size: 8px; font-weight: bold; margin: 10px 15px 5px; color: #2c3e50; border-bottom: 1px solid #2c3e50; padding-bottom: 2px; }
+        .ph-box { height: 25px; background: #ecf0f1; margin: 0 15px; border-radius: 2px; }
+
+        /* Modern Preview */
+        .preview-layout-modern { display: flex; height: 100%; }
+        .pm-sidebar { width: 35%; background: #34495e; height: 100%; }
+        .pm-content { flex: 1; padding: 15px; }
+        .pm-name { font-size: 10px; font-weight: bold; color: #2c3e50; margin-bottom: 10px; }
+        .pm-bar { height: 5px; background: #bdc3c7; margin-bottom: 6px; border-radius: 3px; }
+        .pm-bar.short { width: 70%; }
+
+        /* Minimalist Preview */
+        .preview-header-min { padding: 20px 15px; border-bottom: 2px solid #3498db; }
+        .pmin-name { font-size: 14px; font-weight: 300; color: #2c3e50; letter-spacing: 1px; }
+        .pmin-line { width: 30px; height: 2px; background: #3498db; margin-top: 8px; }
+        .pmin-content { padding: 15px; }
+        .pmin-text-line { height: 4px; background: #ecf0f1; margin-bottom: 8px; border-radius: 2px; }
+        .pmin-text-line.short { width: 70%; }
+
+        /* Creative Preview */
+        .preview-layout-creative { display: flex; height: 100%; }
+        .pc-accent { width: 25%; background: linear-gradient(180deg, #ff6b6b 0%, #feca57 50%, #48dbfb 100%); height: 100%; }
+        .pc-main { flex: 1; padding: 20px 10px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .pc-name { font-size: 11px; font-weight: 600; color: #764ba2; }
+        .pc-dots { display: flex; gap: 4px; margin-top: 10px; }
+        .pc-dots span { width: 5px; height: 5px; border-radius: 50%; background: #667eea; }
+
+        /* Executive Preview */
+        .preview-header-exec { background: #1a1a2e; color: #fff; padding: 15px; text-align: center; }
+        .pe-name { font-size: 10px; font-weight: 700; letter-spacing: 1px; color: #fff; }
+        .pe-title { font-size: 7px; color: #c9a227; margin-top: 3px; text-transform: uppercase; letter-spacing: 1px; }
+        .pe-number { position: absolute; bottom: 40px; left: 10px; width: 20px; height: 20px; background: #c9a227; color: #1a1a2e; display: flex; align-items: center; justify-content: center; font-size: 8px; font-weight: 700; }
+        .pe-section { position: absolute; bottom: 45px; left: 35px; font-size: 8px; font-weight: 700; letter-spacing: 1px; color: #1a1a2e; }
+
+        /* Template Info */
+        .template-info { padding: 15px; background: rgba(255, 255, 255, 0.03); transition: all 0.3s; }
+        .template-name { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+        .template-desc { font-size: 11px; color: rgba(255, 255, 255, 0.6); line-height: 1.4; margin-bottom: 10px; }
+        .template-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+        .tag { padding: 3px 8px; background: rgba(102, 126, 234, 0.2); border-radius: 20px; font-size: 9px; color: #a5b4fc; font-weight: 500; }
+
+        /* Selected Indicator */
+        .selected-indicator { position: absolute; top: 8px; right: 8px; background: #667eea; color: #fff; padding: 4px 10px; border-radius: 20px; font-size: 10px; font-weight: 600; opacity: 0; transform: translateY(-10px); transition: all 0.3s; }
+    </style>
+</head>
+
+<body>
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <a href="{% url 'home' %}" class="logo">Resume Builder</a>
+        <div class="nav-right">
+            <a href="{% url 'home' %}">Templates</a>
+            <a href="{% url 'profile' %}" class="profile-icon">{{ request.user.first_name|first|upper }}{{ request.user.last_name|first|upper }}</a>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <div class="app-header">
+            <h1>Resume Builder</h1>
+            <p class="text-white">Create a clean, professional resume in minutes</p>
+        </div>
+
+        <form action="{% url 'resume' %}" method="post">
+            {% csrf_token %}
+
+            <!-- TEMPLATE SELECTION -->
+            <div class="card template-card-custom">
+                <div class="template-header">
+                    <div class="template-icon">🎨</div>
+                    <div>
+                        <div class="section-title mb-0">Choose Your Perfect Template</div>
+                        <p class="template-subtitle">Select a design that matches your professional style</p>
+                    </div>
+                </div>
+
+                <div class="templates-grid">
+                    <!-- Classic Template -->
+                    <label class="template-box">
+                        <input type="radio" name="template_type" value="classic" checked>
+                        <div class="template-preview">
+                            <div class="preview-header-classic">
+                                <div class="ph-name">JOHN DOE</div>
+                                <div class="ph-title">Software Engineer</div>
+                            </div>
+                            <div class="ph-line"></div>
+                            <div class="ph-line short"></div>
+                            <div class="ph-section-title">EXPERIENCE</div>
+                            <div class="ph-box"></div>
+                        </div>
+                        <div class="template-info">
+                            <div class="template-name">Classic Professional</div>
+                            <div class="template-desc">Clean, traditional layout perfect for conservative industries</div>
+                            <div class="template-tags">
+                                <span class="tag">Corporate</span>
+                                <span class="tag">Traditional</span>
+                            </div>
+                        </div>
+                        <div class="selected-indicator">✓ Selected</div>
+                    </label>
+
+                    <!-- Modern Template -->
+                    <label class="template-box">
+                        <input type="radio" name="template_type" value="modern">
+                        <div class="template-preview">
+                            <div class="preview-layout-modern">
+                                <div class="pm-sidebar"></div>
+                                <div class="pm-content">
+                                    <div class="pm-name">JANE SMITH</div>
+                                    <div class="pm-bar"></div>
+                                    <div class="pm-bar short"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="template-info">
+                            <div class="template-name">Modern Split</div>
+                            <div class="template-desc">Two-column design with a contemporary, tech-forward feel</div>
+                            <div class="template-tags">
+                                <span class="tag">Tech</span>
+                                <span class="tag">Modern</span>
+                            </div>
+                        </div>
+                        <div class="selected-indicator">✓ Selected</div>
+                    </label>
+
+                    <!-- Minimalist Template -->
+                    <label class="template-box">
+                        <input type="radio" name="template_type" value="minimalist">
+                        <div class="template-preview">
+                            <div class="preview-header-min">
+                                <div class="pmin-name">Alex Chen</div>
+                                <div class="pmin-line"></div>
+                            </div>
+                            <div class="pmin-content">
+                                <div class="pmin-text-line"></div>
+                                <div class="pmin-text-line"></div>
+                                <div class="pmin-text-line short"></div>
+                            </div>
+                        </div>
+                        <div class="template-info">
+                            <div class="template-name">Minimalist</div>
+                            <div class="template-desc">Elegant simplicity that lets your achievements shine</div>
+                            <div class="template-tags">
+                                <span class="tag">Clean</span>
+                                <span class="tag">Elegant</span>
+                            </div>
+                        </div>
+                        <div class="selected-indicator">✓ Selected</div>
+                    </label>
+
+                    <!-- Creative Template -->
+                    <label class="template-box">
+                        <input type="radio" name="template_type" value="creative">
+                        <div class="template-preview">
+                            <div class="preview-layout-creative">
+                                <div class="pc-accent"></div>
+                                <div class="pc-main">
+                                    <div class="pc-name">Sarah Lee</div>
+                                    <div class="pc-dots">
+                                        <span></span><span></span><span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="template-info">
+                            <div class="template-name">Creative Accent</div>
+                            <div class="template-desc">Bold colors and unique layout for creative professionals</div>
+                            <div class="template-tags">
+                                <span class="tag">Design</span>
+                                <span class="tag">Bold</span>
+                            </div>
+                        </div>
+                        <div class="selected-indicator">✓ Selected</div>
+                    </label>
+
+                    <!-- Executive Template -->
+                    <label class="template-box">
+                        <input type="radio" name="template_type" value="executive">
+                        <div class="template-preview">
+                            <div class="preview-header-exec">
+                                <div class="pe-name">MICHAEL ROSS</div>
+                                <div class="pe-title">Chief Executive Officer</div>
+                            </div>
+                            <div class="pe-number">01</div>
+                            <div class="pe-section">EXPERIENCE</div>
+                        </div>
+                        <div class="template-info">
+                            <div class="template-name">Executive</div>
+                            <div class="template-desc">Premium design with sophisticated styling for senior roles</div>
+                            <div class="template-tags">
+                                <span class="tag">Leadership</span>
+                                <span class="tag">Premium</span>
+                            </div>
+                        </div>
+                        <div class="selected-indicator">✓ Selected</div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- PROFILE -->
+            <div class="card p-4">
+                <div class="section-title">Profile</div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <input class="form-control" name="name" placeholder="Full name">
+                    </div>
+                    <div class="col-md-6">
+                        <input class="form-control" name="title" placeholder="Professional title">
+                    </div>
+
+                    <div class="col-md-6">
+                        <input class="form-control" name="email" placeholder="Email address">
+                    </div>
+                    <div class="col-md-6">
+                        <input class="form-control" name="phone" placeholder="Phone number">
+                    </div>
+
+                    <div class="col-12">
+                        <input class="form-control" name="location" placeholder="Address">
+                    </div>
+
+                    <div class="col-md-4">
+                        <input class="form-control" name="linkedin" placeholder="LinkedIn URL">
+                    </div>
+                    <div class="col-md-4">
+                        <input class="form-control" name="github" placeholder="GitHub URL">
+                    </div>
+                    <div class="col-md-4">
+                        <input class="form-control" name="portfolio" placeholder="Portfolio URL">
+                    </div>
+
+                    <div class="col-12">
+                        <textarea class="form-control" rows="3" name="about" placeholder="Professional summary"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SKILLS -->
+            <div class="card p-4">
+                <div class="section-title">Skills</div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Programming Languages</label>
+                        <input class="form-control" name="prog_langs" placeholder="e.g. Python, JavaScript">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Frameworks & Libraries</label>
+                        <input class="form-control" name="frameworks" placeholder="e.g. Django, React">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Databases</label>
+                        <input class="form-control" name="databases" placeholder="e.g. MySQL, MongoDB">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Development Tools</label>
+                        <input class="form-control" name="dev_tools" placeholder="e.g. Git, Docker">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Languages</label>
+                        <input class="form-control" name="languages" placeholder="e.g. English (Native), Spanish (Fluent)">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Interests</label>
+                        <input class="form-control" name="interests" placeholder="e.g. Photography, Travel">
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXPERIENCE -->
+            <div class="card p-4">
+                <div class="section-title">Experience</div>
+
+                <!-- Experience 1 -->
+                <div class="row g-3 mb-4">
+                    <div class="col-12"><h6 style="color: #fff;">Experience 1</h6></div>
+                    <div class="col-md-4">
+                        <input class="form-control" name="company1" placeholder="Company name">
+                    </div>
+                    <div class="col-md-4">
+                        <input class="form-control" name="post1" placeholder="Role/Position">
+                    </div>
+                    <div class="col-md-4">
+                        <input class="form-control" name="duration1" placeholder="Duration">
+                    </div>
+                    <div class="col-md-6">
+                        <input class="form-control" name="location1" placeholder="Location">
+                    </div>
+                    <div class="col-12">
+                        <textarea class="form-control" rows="2" name="lin11" placeholder="Responsibilities"></textarea>
+                    </div>
+                    <div class="col-12">
+                        <textarea class="form-control" rows="2" name="achievements1" placeholder="Key achievements (one per line)"></textarea>
+                    </div>
+                </div>
+
+                <!-- Experience 2 -->
+                <div class="row g-3">
+                    <div class="col-12"><h6 style="color: #fff;">Experience 2 (Optional)</h6></div>
+                    <div class="col-md-4">
+                        <input class="form-control" name="company2" placeholder="Company name">
+                    </div>
+                    <div class="col-md-4">
+                        <input class="form-control" name="post2" placeholder="Role/Position">
+                    </div>
+                    <div class="col-md-4">
+                        <input class="form-control" name="duration2" placeholder="Duration">
+                    </div>
+                    <div class="col-md-6">
+                        <input class="form-control" name="location2" placeholder="Location">
+                    </div>
+                    <div class="col-12">
+                        <textarea class="form-control" rows="2" name="lin21" placeholder="Responsibilities"></textarea>
+                    </div>
+                    <div class="col-12">
+                        <textarea class="form-control" rows="2" name="achievements2" placeholder="Key achievements (one per line)"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROJECTS -->
+            <div class="card p-4">
+                <div class="section-title">Projects</div>
+
+                <!-- Project 1 -->
+                <div class="row g-3 mb-4">
+                    <div class="col-12"><h6 style="color: #fff;">Project 1</h6></div>
+                    <div class="col-md-6">
+                        <input class="form-control" name="project1" placeholder="Project name">
+                    </div>
+                    <div class="col-md-3">
+                        <input class="form-control" name="durat1" placeholder="Duration">
+                    </div>
+                    <div class="col-md-3">
+                        <input class="form-control" name="project_tech1" placeholder="Technologies">
+                    </div>
+                    <div class="col-12">
+                        <textarea class="form-control" rows="2" name="desc1" placeholder="Description"></textarea>
+                    </div>
+                    <div class="col-12">
+                        <input class="form-control" name="project_url1" placeholder="Project URL">
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="row g-3">
+                    <div class="col-12"><h6 style="color: #fff;">Project 2 (Optional)</h6></div>
+                    <div class="col-md-6">
+                        <input class="form-control" name="project2" placeholder="Project name">
+                    </div>
+                    <div class="col-md-3">
+                        <input class="form-control" name="durat2" placeholder="Duration">
+                    </div>
+                    <div class="col-md-3">
+                        <input class="form-control" name="project_tech2" placeholder="Technologies">
+                    </div>
+                    <div class="col-12">
+                        <textarea class="form-control" rows="2" name="desc2" placeholder="Description"></textarea>
+                    </div>
+                    <div class="col-12">
+                        <input class="form-control" name="project_url2" placeholder="Project URL">
+                    </div>
+                </div>
+            </div>
+
+            <!-- EDUCATION -->
+            <div class="card p-4">
+                <div class="section-title">Education</div>
+
+                <!-- Education 1 -->
+                <div class="row g-3 mb-4">
+                    <div class="col-12"><h6 style="color: #fff;">Education 1</h6></div>
+                    <div class="col-md-5">
+                        <input class="form-control" name="degree1" placeholder="Degree">
+                    </div>
+                    <div class="col-md-5">
+                        <input class="form-control" name="college1" placeholder="Institution">
+                    </div>
+                    <div class="col-md-2">
+                        <input class="form-control" name="year1" placeholder="Year">
+                    </div>
+                    <div class="col-md-6">
+                        <input class="form-control" name="gpa1" placeholder="GPA (Optional)">
+                    </div>
+                    <div class="col-md-6">
+                        <input class="form-control" name="honors1" placeholder="Honors/Awards (Optional)">
+                    </div>
+                </div>
+
+                <!-- Education 2 -->
+                <div class="row g-3">
+                    <div class="col-12"><h6 style="color: #fff;">Education 2 (Optional)</h6></div>
+                    <div class="col-md-5">
+                        <input class="form-control" name="degree2" placeholder="Degree">
+                    </div>
+                    <div class="col-md-5">
+                        <input class="form-control" name="college2" placeholder="Institution">
+                    </div>
+                    <div class="col-md-2">
+                        <input class="form-control" name="year2" placeholder="Year">
+                    </div>
+                    <div class="col-md-6">
+                        <input class="form-control" name="gpa2" placeholder="GPA (Optional)">
+                    </div>
+                    <div class="col-md-6">
+                        <input class="form-control" name="honors2" placeholder="Honors/Awards (Optional)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- CERTIFICATIONS -->
+            <div class="card p-4">
+                <div class="section-title">Certifications (Optional)</div>
+                <div class="row g-3">
+                    <div class="col-12">
+                        <textarea class="form-control" rows="3" name="certifications" placeholder="List certifications (one per line)"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REFERENCES -->
+            <div class="card p-4">
+                <div class="section-title">References (Optional)</div>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <input class="form-control" name="reference_name1" placeholder="Reference Name">
+                    </div>
+                    <div class="col-md-4">
+                        <input class="form-control" name="reference_title1" placeholder="Title">
+                    </div>
+                    <div class="col-md-4">
+                        <input class="form-control" name="reference_contact1" placeholder="Contact">
+                    </div>
+                </div>
+            </div>
+
+            <!-- AWARDS -->
+            <div class="card p-4">
+                <div class="section-title">Awards & Honors (Optional)</div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <input class="form-control" name="award1" placeholder="Award Name">
+                    </div>
+                    <div class="col-md-6">
+                        <input class="form-control" name="award_year1" placeholder="Year">
+                    </div>
+                    <div class="col-md-6">
+                        <input class="form-control" name="award2" placeholder="Award Name">
+                    </div>
+                    <div class="col-md-6">
+                        <input class="form-control" name="award_year2" placeholder="Year">
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <button class="btn primary-btn btn-lg">
+                    Generate Resume
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+</body>
+
+</html>

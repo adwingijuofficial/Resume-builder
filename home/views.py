@@ -27,7 +27,11 @@ def builder(request):
 def gen_resume(request):
     """Generate and display the resume page."""
     if request.method == 'POST':
+        template_type = request.POST.get('template_type', 'classic')
+
         context = {
+            # Template type
+            'template_type': template_type,
             # Profile
             'name': request.POST.get('name', ''),
             'title': request.POST.get('title', ''),
@@ -38,27 +42,93 @@ def gen_resume(request):
             'location': request.POST.get('location', ''),
             'linkedin': request.POST.get('linkedin', ''),
             'github': request.POST.get('github', ''),
+            'portfolio': request.POST.get('portfolio', ''),
             # Skills
             'prog_langs': request.POST.get('prog_langs', ''),
             'frameworks': request.POST.get('frameworks', ''),
             'databases': request.POST.get('databases', ''),
             'dev_tools': request.POST.get('dev_tools', ''),
             'web_tech': request.POST.get('web_tech', ''),
-            # Experience
+            # Experience 1
             'company1': request.POST.get('company1', ''),
             'post1': request.POST.get('post1', ''),
             'duration1': request.POST.get('duration1', ''),
+            'location1': request.POST.get('location1', ''),
             'lin11': request.POST.get('lin11', ''),
-            # Project
+            'achievements1': request.POST.get('achievements1', ''),
+            # Experience 2
+            'company2': request.POST.get('company2', ''),
+            'post2': request.POST.get('post2', ''),
+            'duration2': request.POST.get('duration2', ''),
+            'location2': request.POST.get('location2', ''),
+            'lin21': request.POST.get('lin21', ''),
+            'achievements2': request.POST.get('achievements2', ''),
+            # Experience 3
+            'company3': request.POST.get('company3', ''),
+            'post3': request.POST.get('post3', ''),
+            'duration3': request.POST.get('duration3', ''),
+            'location3': request.POST.get('location3', ''),
+            'lin31': request.POST.get('lin31', ''),
+            # Project 1
             'project1': request.POST.get('project1', ''),
             'durat1': request.POST.get('durat1', ''),
             'desc1': request.POST.get('desc1', ''),
-            # Education
+            'project_tech1': request.POST.get('project_tech1', ''),
+            'project_url1': request.POST.get('project_url1', ''),
+            # Project 2
+            'project2': request.POST.get('project2', ''),
+            'durat2': request.POST.get('durat2', ''),
+            'desc2': request.POST.get('desc2', ''),
+            'project_tech2': request.POST.get('project_tech2', ''),
+            'project_url2': request.POST.get('project_url2', ''),
+            # Education 1
             'degree1': request.POST.get('degree1', ''),
             'college1': request.POST.get('college1', ''),
             'year1': request.POST.get('year1', ''),
+            'gpa1': request.POST.get('gpa1', ''),
+            'honors1': request.POST.get('honors1', ''),
+            # Education 2
+            'degree2': request.POST.get('degree2', ''),
+            'college2': request.POST.get('college2', ''),
+            'year2': request.POST.get('year2', ''),
+            'gpa2': request.POST.get('gpa2', ''),
+            'honors2': request.POST.get('honors2', ''),
+            # Additional fields
+            'languages': request.POST.get('languages', ''),
+            'certifications': request.POST.get('certifications', ''),
+            'interests': request.POST.get('interests', ''),
+            # References
+            'reference_name1': request.POST.get('reference_name1', ''),
+            'reference_title1': request.POST.get('reference_title1', ''),
+            'reference_contact1': request.POST.get('reference_contact1', ''),
+            'reference_name2': request.POST.get('reference_name2', ''),
+            'reference_title2': request.POST.get('reference_title2', ''),
+            'reference_contact2': request.POST.get('reference_contact2', ''),
+            # Board positions
+            'board1': request.POST.get('board1', ''),
+            'board_role1': request.POST.get('board_role1', ''),
+            'board_year1': request.POST.get('board_year1', ''),
+            'board2': request.POST.get('board2', ''),
+            'board_role2': request.POST.get('board_role2', ''),
+            'board_year2': request.POST.get('board_year2', ''),
+            # Awards
+            'award1': request.POST.get('award1', ''),
+            'award_year1': request.POST.get('award_year1', ''),
+            'award2': request.POST.get('award2', ''),
+            'award_year2': request.POST.get('award_year2', ''),
         }
-        return render(request, 'resume.html', context)
+
+        # Select template based on type
+        template_map = {
+            'classic': 'resume.html',
+            'modern': 'resume_modern.html',
+            'minimalist': 'resume_minimalist.html',
+            'creative': 'resume_creative.html',
+            'executive': 'resume_executive.html',
+        }
+
+        template_name = template_map.get(template_type, 'resume.html')
+        return render(request, template_name, context)
     return render(request, 'index.html')
 
 
