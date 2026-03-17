@@ -413,6 +413,87 @@
             margin-bottom: 20px;
         }
 
+        /* Profession-Specific Section */
+        .profession-section {
+            margin-top: 80px;
+        }
+
+        .profession-section .section-subtitle {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 18px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .profession-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        .profession-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .profession-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .profession-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .profession-card h3 {
+            color: #fff;
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .profession-card p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .profession-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .profession-tags span {
+            padding: 5px 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
         .btn-select {
             padding: 12px 32px;
             border-radius: 50px;
@@ -740,6 +821,79 @@
                     <button class="carousel-arrow next" onclick="moveCarousel(1)">
                         <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
                     </button>
+                </div>
+            </div>
+
+            <!-- Profession-Specific Templates Section -->
+            <div class="templates-section profession-section">
+                <h2>Profession-Specific Resume Builders</h2>
+                <p class="section-subtitle">Choose a builder tailored to your career path with pre-filled skills and industry-specific fields</p>
+
+                <div class="profession-grid">
+                    <!-- Full Stack Developer -->
+                    <div class="profession-card">
+                        <div class="profession-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">⚡</div>
+                        <h3>Full Stack Developer</h3>
+                        <p>Tech-focused resume with modern split layout. Includes programming languages, frameworks, and project showcases.</p>
+                        <div class="profession-tags">
+                            <span>React</span>
+                            <span>Node.js</span>
+                            <span>Python</span>
+                        </div>
+                        <a href="{% url 'builder_fullstack' %}" class="btn-select">Build Resume</a>
+                    </div>
+
+                    <!-- 3D Generalist -->
+                    <div class="profession-card">
+                        <div class="profession-icon" style="background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);">🎨</div>
+                        <h3>3D Generalist</h3>
+                        <p>Creative resume with colorful accent design. Features software skills, portfolio highlights, and specializations.</p>
+                        <div class="profession-tags">
+                            <span>Maya</span>
+                            <span>Blender</span>
+                            <span>ZBrush</span>
+                        </div>
+                        <a href="{% url 'builder_3d' %}" class="btn-select">Build Resume</a>
+                    </div>
+
+                    <!-- Data Scientist -->
+                    <div class="profession-card">
+                        <div class="profession-icon" style="background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);">📊</div>
+                        <h3>Data Scientist</h3>
+                        <p>Professional resume with classic layout. Highlights ML frameworks, statistical analysis, and research publications.</p>
+                        <div class="profession-tags">
+                            <span>Python</span>
+                            <span>TensorFlow</span>
+                            <span>SQL</span>
+                        </div>
+                        <a href="{% url 'builder_data' %}" class="btn-select">Build Resume</a>
+                    </div>
+
+                    <!-- UX/UI Designer -->
+                    <div class="profession-card">
+                        <div class="profession-icon" style="background: linear-gradient(135deg, #9b59b6 0%, #e74c3c 100%);">✨</div>
+                        <h3>UX/UI Designer</h3>
+                        <p>Elegant resume with minimalist design. Features design tools, case studies, and user research expertise.</p>
+                        <div class="profession-tags">
+                            <span>Figma</span>
+                            <span>Sketch</span>
+                            <span>Adobe XD</span>
+                        </div>
+                        <a href="{% url 'builder_ux' %}" class="btn-select">Build Resume</a>
+                    </div>
+
+                    <!-- Executive -->
+                    <div class="profession-card">
+                        <div class="profession-icon" style="background: linear-gradient(135deg, #1a1a2e 0%, #c9a227 100%);">👔</div>
+                        <h3>Executive</h3>
+                        <p>Premium resume with sophisticated styling. Includes leadership metrics, board positions, and strategic achievements.</p>
+                        <div class="profession-tags">
+                            <span>Leadership</span>
+                            <span>Strategy</span>
+                            <span>P&L</span>
+                        </div>
+                        <a href="{% url 'builder_executive' %}" class="btn-select">Build Resume</a>
+                    </div>
                 </div>
             </div>
 

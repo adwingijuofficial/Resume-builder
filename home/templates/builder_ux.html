@@ -1,0 +1,350 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{{ form_title }} - Resume Builder</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Google Fonts - Datatype -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Datatype:wght@100..900&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static '\css\style.css' %}">
+    <style>
+        body, html {
+            font-family: 'Datatype', sans-serif;
+        }
+
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .top-nav .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .top-nav .nav-right {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .top-nav .nav-right a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .profile-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            text-decoration: none;
+        }
+
+        .profession-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, #9b59b6 0%, #e74c3c 100%);
+            border-radius: 50px;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .suggested-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .skill-tag {
+            padding: 6px 14px;
+            background: rgba(155, 89, 182, 0.2);
+            border: 1px solid rgba(155, 89, 182, 0.4);
+            border-radius: 20px;
+            font-size: 12px;
+            color: #d7bde2;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .skill-tag:hover {
+            background: rgba(155, 89, 182, 0.4);
+            color: #fff;
+        }
+
+        .project-suggestions {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 15px;
+        }
+
+        .project-suggestions h6 {
+            color: #fff;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .project-suggestions ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .project-suggestions li {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 13px;
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .project-suggestions li:last-child {
+            border-bottom: none;
+        }
+
+        .project-suggestions li:before {
+            content: "🎨 ";
+            margin-right: 8px;
+        }
+
+        .design-process {
+            background: linear-gradient(135deg, rgba(155, 89, 182, 0.1) 0%, rgba(231, 76, 60, 0.1) 100%);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid rgba(155, 89, 182, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <a href="{% url 'home' %}" class="logo">Resume Builder</a>
+        <div class="nav-right">
+            <a href="{% url 'home' %}">Templates</a>
+            <a href="{% url 'profile' %}" class="profile-icon">{{ request.user.first_name|first|upper }}{{ request.user.last_name|first|upper }}</a>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <div class="app-header">
+            <span class="profession-badge">✨ {{ profession }}</span>
+            <h1>{{ form_title }}</h1>
+            <p class="text-white">Craft a portfolio that showcases your design thinking and user-centered approach</p>
+        </div>
+
+        <form action="{% url 'resume' %}" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="template_type" value="{{ template_type }}">
+
+            <!-- PROFILE -->
+            <div class="card p-4">
+                <div class="section-title">Profile</div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <input class="form-control" name="name" placeholder="Full name" required>
+                    </div>
+                    <div class="col-md-6">
+                        <input class="form-control" name="title" placeholder="e.g. Senior UX Designer" required>
+                    </div>
+                    <div class="col-md-6">
+                        <input class="form-control" name="email" placeholder="Email address" required>
+                    </div>
+                    <div class="col-md-6">
+                        <input class="form-control" name="phone" placeholder="Phone number">
+                    </div>
+                    <div class="col-12">
+                        <input class="form-control" name="location" placeholder="Location">
+                    </div>
+                    <div class="col-md-4">
+                        <input class="form-control" name="linkedin" placeholder="LinkedIn URL">
+                    </div>
+                    <div class="col-md-4">
+                        <input class="form-control" name="portfolio" placeholder="Portfolio Website" required>
+                    </div>
+                    <div class="col-md-4">
+                        <input class="form-control" name="dribbble" placeholder="Dribbble / Behance">
+                    </div>
+                    <div class="col-12">
+                        <textarea class="form-control" rows="3" name="about" placeholder="UX Designer passionate about creating intuitive digital experiences that solve real user problems..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DESIGN SKILLS -->
+            <div class="card p-4">
+                <div class="section-title">Design Skills</div>
+                <p class="text-white-50 mb-3" style="font-size: 13px;">Click to add to your skills:</p>
+                <div class="suggested-skills">
+                    {% for skill in suggested_skills %}
+                    <span class="skill-tag" onclick="addSkill(this)">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+                <div class="row g-3 mt-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Design Tools</label>
+                        <input class="form-control" name="prog_langs" id="design_tools" placeholder="e.g. Figma, Sketch, Adobe XD">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Prototyping</label>
+                        <input class="form-control" name="frameworks" placeholder="e.g. InVision, Principle, Framer">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Research Methods</label>
+                        <input class="form-control" name="databases" placeholder="e.g. User Interviews, Usability Testing, A/B Testing">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Technical Skills</label>
+                        <input class="form-control" name="dev_tools" placeholder="e.g. HTML/CSS, Design Systems, Accessibility">
+                    </div>
+                </div>
+            </div>
+
+            <!-- DESIGN PROCESS -->
+            <div class="card p-4">
+                <div class="section-title">Design Process Expertise</div>
+                <div class="design-process">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <input class="form-control" name="process1" placeholder="e.g. User Research">
+                        </div>
+                        <div class="col-md-4">
+                            <input class="form-control" name="process2" placeholder="e.g. Wireframing & Prototyping">
+                        </div>
+                        <div class="col-md-4">
+                            <input class="form-control" name="process3" placeholder="e.g. Usability Testing">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROFESSIONAL EXPERIENCE -->
+            <div class="card p-4">
+                <div class="section-title">Professional Experience</div>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <input class="form-control" name="company1" placeholder="Company Name">
+                    </div>
+                    <div class="col-md-4">
+                        <input class="form-control" name="post1" placeholder="Job Title">
+                    </div>
+                    <div class="col-md-4">
+                        <input class="form-control" name="duration1" placeholder="Duration">
+                    </div>
+                    <div class="col-12">
+                        <textarea class="form-control" rows="3" name="lin11" placeholder="• Led redesign of core product feature increasing user engagement by 40%
+• Conducted 50+ user interviews to inform product strategy
+• Established design system used across 5 product teams"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CASE STUDIES -->
+            <div class="card p-4">
+                <div class="section-title">Case Studies</div>
+                <div class="project-suggestions">
+                    <h6>💡 Case Study Ideas:</h6>
+                    <ul>
+                        {% for project in suggested_projects %}
+                        <li>{{ project }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="row g-3 mt-3">
+                    <div class="col-md-6">
+                        <input class="form-control" name="project1" placeholder="Project Title">
+                    </div>
+                    <div class="col-md-3">
+                        <input class="form-control" name="durat1" placeholder="Duration">
+                    </div>
+                    <div class="col-md-3">
+                        <input class="form-control" name="project_tech1" placeholder="Role">
+                    </div>
+                    <div class="col-12">
+                        <textarea class="form-control" rows="2" name="desc1" placeholder="Challenge, process, solution, and measurable impact..."></textarea>
+                    </div>
+                    <div class="col-12">
+                        <input class="form-control" name="project_url1" placeholder="Case Study URL">
+                    </div>
+                </div>
+            </div>
+
+            <!-- EDUCATION -->
+            <div class="card p-4">
+                <div class="section-title">Education</div>
+                <div class="row g-3">
+                    <div class="col-md-5">
+                        <input class="form-control" name="degree1" placeholder="Degree (e.g. BFA Design, HCI Certificate)">
+                    </div>
+                    <div class="col-md-5">
+                        <input class="form-control" name="college1" placeholder="School/Institution">
+                    </div>
+                    <div class="col-md-2">
+                        <input class="form-control" name="year1" placeholder="Year">
+                    </div>
+                </div>
+            </div>
+
+            <!-- AWARDS & RECOGNITION -->
+            <div class="card p-4">
+                <div class="section-title">Awards & Recognition</div>
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <input class="form-control" name="award1" placeholder="Award/Recognition (e.g. Awwwards, CSS Design Awards)">
+                    </div>
+                    <div class="col-md-4">
+                        <input class="form-control" name="award_year1" placeholder="Year">
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <button class="btn primary-btn btn-lg">
+                    Generate Resume
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function addSkill(element) {
+            const input = document.getElementById('design_tools');
+            const currentValue = input.value;
+            const skill = element.textContent;
+            if (currentValue) {
+                input.value = currentValue + ', ' + skill;
+            } else {
+                input.value = skill;
+            }
+            element.style.background = 'rgba(155, 89, 182, 0.6)';
+        }
+    </script>
+</body>
+
+</html>
