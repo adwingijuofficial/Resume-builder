@@ -92,6 +92,26 @@
             text-decoration: none;
         }
 
+        .btn-logout {
+            padding: 10px 24px;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-logout:hover {
+            background: rgba(231, 76, 60, 0.3);
+            border-color: rgba(231, 76, 60, 0.5);
+            color: #fff;
+        }
+
         /* Main Content */
         .main-content {
             padding: 60px;
@@ -610,6 +630,10 @@
                 <span class="user-name">Hi, {{ request.user.first_name|default:request.user.username }}!</span>
                 <a href="{% url 'builder' %}" class="btn-nav">Builder</a>
                 <a href="{% url 'profile' %}" class="profile-icon">{{ request.user.first_name|first|upper }}{{ request.user.last_name|first|upper }}</a>
+                <form action="{% url 'account_logout' %}" method="post" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-logout">Logout</button>
+                </form>
             </div>
         </nav>
 
